@@ -1,0 +1,17 @@
+local LuaTimer = require("LuaTimer")
+
+-- run once after 100ms
+LuaTimer:schedule(function()
+    print("ran after 100 ms")
+end, 100)
+
+-- run repeatedly every 100ms (-1 = infinite)
+local timer = LuaTimer:scheduleTimer(function()
+    print("running every 100 ms...")
+end, 100, -1)
+
+-- cancel all timers
+LuaTimer:cancelAll()
+
+-- cancel a specific timer
+LuaTimer:cancel(timer)
